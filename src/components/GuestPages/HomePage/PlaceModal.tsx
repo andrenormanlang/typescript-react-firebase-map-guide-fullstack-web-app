@@ -98,7 +98,7 @@ const PlaceModal: React.FC<IProps> = ({ onClose, place, show }) => {
 					)}
 
 				<div className="small text-muted mt-2">
-					Recommended by: {<UserName uid={place.uid} />}
+					<UserName label="Recommended by: " uid={place.uid} />
 				</div>
 			</Modal.Body>
 			<Modal.Footer className="position-relative">

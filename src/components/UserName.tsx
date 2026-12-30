@@ -3,10 +3,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { usersCol } from '../services/firebase'
 
 interface IProps {
+	/** Shown before the name, and only when there is one. */
+	label?: string
 	uid: string
 }
 
-const UserName: React.FC<IProps> = ({ uid }) => {
+const UserName: React.FC<IProps> = ({ label, uid }) => {
 	const [name, setName] = useState('')
 
 	const getName = useCallback(async () => {
@@ -18,10 +20,11 @@ const UserName: React.FC<IProps> = ({ uid }) => {
 	}, [uid])
 
 	useEffect(() => {
-		getName()
+		// Visitors may not read names; then nothing is shown.
+		getName().catch(() => setName(''))
 	}, [getName])
 
-	return <span>{name}</span>
+	return name ? <span>{label}{name}</span> : null
 }
 
 export default UserName
