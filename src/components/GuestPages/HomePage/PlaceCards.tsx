@@ -64,7 +64,7 @@ const PlaceCards: React.FC<Props> = ({ place }) => {
 					)}
 
 				<Card.Text className="small text-muted">
-					Recommended by: {<UserName uid={place.uid} />}
+					<UserName label="Recommended by: " uid={place.uid} />
 				</Card.Text>
 
 				<Card.Footer className="card-links d-flex justify-content-between align-items-center">
